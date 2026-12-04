@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -9,17 +10,29 @@ namespace Project_in_c_.Admin
 {
     internal class AdminRepository
     {
-      
-        
-        private string file = "AdminLogin.txt";
+        private readonly string connectionString =
+          @"Server=DESKTOP-OL5NOJ9\SQLEXPRESS;Database=MovieManagementDB;Trusted_Connection=True;TrustServerCertificate=True;";
+
 
         public void SaveLoginAttempt(string username, bool isSuccessful)
         {
-            using (StreamWriter sw = new StreamWriter(file, true))
+            using (SqlConnection con = new SqlConnection(connectionString))
             {
-                sw.WriteLine($"{username},{(isSuccessful ? "Successful" : "Failed")}");
+                string query = "INSERT INTO dbo.LoginAttempt (Username, Status) " +
+                               "VALUES (@Username, @Status)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@Username", username);
+
+                cmd.Parameters.AddWithValue("@Status",
+                    isSuccessful ? "Successful" : "Failed");
+
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
-    
-}
+
+
+    }
 }

@@ -81,7 +81,9 @@ namespace Project_in_c_.Movies
             Console.Clear();
             Console.Write("Enter the movie name you Wanted to Delete: ");
             string name = Console.ReadLine();
-            if (service.DeleteMovie(name))
+            Console.WriteLine("Enter the Movie Genre");
+            string genre= Console.ReadLine();
+            if (service.DeleteMovie(name,genre))
             {
                 Console.WriteLine("Movie Deleted Successfully!");
             }

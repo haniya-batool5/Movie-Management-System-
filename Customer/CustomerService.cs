@@ -13,18 +13,18 @@ namespace Project_in_c_.Customer
         MovieService movieService=new MovieService();
         public string AddCustomer(CustomerModel c)
         {
-            repo.Add(c);
+            repo.Create(c);
             return "";
         }
         
         public List<CustomerModel> ViewCustomerBooking()
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             return customers;
         }
         public List<CustomerModel> SerachCustomer(string name)
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             List<CustomerModel> res = new List<CustomerModel>();
             for (int i = 0; i < customers.Count; i++) 
             {
@@ -38,7 +38,7 @@ namespace Project_in_c_.Customer
         }
         public bool CancelBooking(string name)
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             bool isfound = false;
             int index = -1;
             for (int i = 0; i < customers.Count; i++)
@@ -52,15 +52,13 @@ namespace Project_in_c_.Customer
             }
             if (isfound)
             {
-               customers.RemoveAt(index);
-                repo.Save(customers);
-                return true;
+                return repo.Delete(customers[index]);
             }
             return false;
         }
         public float TotalRevenue()
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             float total = 0;
             for (int i = 0; i < customers.Count; i++) 
             {
@@ -70,7 +68,7 @@ namespace Project_in_c_.Customer
         }
         public float RevenueByGenre(string genre)
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             float total = 0;
             for (int i = 0; i < customers.Count; i++)
             {
@@ -85,7 +83,7 @@ namespace Project_in_c_.Customer
         }
         public int TotalTicketsSold()
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             int total = 0;
             for (int i = 0; i < customers.Count; i++)
             {
@@ -95,7 +93,7 @@ namespace Project_in_c_.Customer
         }
         public int[] TicketsByAgeGroup()
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             int child = 0;
             int adult = 0;
             int senior = 0;
@@ -114,7 +112,7 @@ namespace Project_in_c_.Customer
         }
         public int BookedSeats(string hallname)
         {
-            List<CustomerModel> customers = repo.Load();
+            List<CustomerModel> customers = repo.GetAll();
             int count = 0;
             for (int i = 0; i < customers.Count; i++)
             {
@@ -125,7 +123,7 @@ namespace Project_in_c_.Customer
 
         public List<CustomerModel> Namesearch(string letter)
         {
-            List<CustomerModel> customer=repo.Load();
+            List<CustomerModel> customer=repo.GetAll();
             List<CustomerModel> sel = new List<CustomerModel>();
             if(customer.Count==0)
                 return sel;

@@ -8,9 +8,9 @@ namespace Project_in_c_.Movies
 {
     internal class MovieModel
     {
-        public string name;
-        public string genre;
-        public float price;
+        public string name { get; set; }
+        public string genre { get; set; }
+        public float price { get; set; }
 
         public MovieModel()
         {

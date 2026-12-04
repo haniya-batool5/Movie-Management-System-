@@ -1,54 +1,81 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.SqlServer;
 
 namespace Project_in_c_.Hall
 {
     internal class HallRepository
     {
-        private readonly string file = "hall.txt";
-        public List<HallModel> load()
+      
+
+        private readonly string connectionString =
+        @"Server=DESKTOP-OL5NOJ9\SQLEXPRESS;Database=MovieManagementDB;Trusted_Connection=True;TrustServerCertificate=True;";
+
+        public List<HallModel> GetAll()
         {
-            if (!File.Exists(file))
-            {
-                File.WriteAllLines(file, new string[]
-                {
-                    "Lost in the spotlight,50",
-                    "Echo stage,50",
-                    "Dreams capes,50"
-                });
-            }
             List<HallModel> halls = new List<HallModel>();
-            using(StreamReader sr = new StreamReader(file)) {
-                string line;
-                while ((line = sr.ReadLine()) != null)
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "SELECT Name, Capacity FROM dbo.Hall";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                con.Open();
+
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
                 {
-                    if (line.Trim() == "") continue;
-                    string[] part = line.Split(',');
-                    if (part.Length != 2) continue;
-
-                    int capacity;
-                    if (!int.TryParse(part[1].Trim(), out capacity)) continue;
-
                     HallModel h = new HallModel();
-                    h.name = part[0].Trim();
-                    h.capacity = capacity;
+
+                    h.name = reader["Name"].ToString();
+                    h.capacity = Convert.ToInt32(reader["Capacity"]);
+
                     halls.Add(h);
                 }
-                return halls;
+
+                reader.Close();
+            }
+
+            return halls;
+        }
+        public bool Create(HallModel h)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                string query = "INSERT INTO dbo.Hall (Name, Capacity) " +
+                               "VALUES (@Name, @Capacity)";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@Name", h.name);
+                cmd.Parameters.AddWithValue("@Capacity", h.capacity);
+
+                con.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
             }
         }
-        public void Save(List<HallModel> halls)
+
+        public bool Delete(string name)
         {
-            using (StreamWriter SW = new StreamWriter(file, false))
+            using (SqlConnection con = new SqlConnection(connectionString))
             {
-                foreach (HallModel h in halls)
-                {
-                    SW.WriteLine(h.name + "," + h.capacity);
-                }
+                string query = "DELETE FROM dbo.Hall WHERE Name = @Name";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+
+                cmd.Parameters.AddWithValue("@Name", name);
+
+                con.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
             }
         }
     }

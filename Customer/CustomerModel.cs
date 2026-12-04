@@ -15,10 +15,15 @@ namespace Project_in_c_.Customer
         public float price;
         public string hall;
         public CustomerModel() { }
-        public CustomerModel(string name, int age)
+        public CustomerModel(string name, int age,string moviname,float price,string hall,string genre)
         {
             this.name = name;
             this.age = age;
+            this.moviename = moviname;
+            this.price = price;
+            this.hall = hall;
+            this.genre = genre;
+
         }
         public void SetName(string name)
         {

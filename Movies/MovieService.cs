@@ -13,7 +13,7 @@ namespace Project_in_c_.Movies
         private List<MovieModel> result = new List<MovieModel>();
        
         public List<MovieModel> ShowMoviesByGenre(string genre) {
-            List<MovieModel> movie=repo.Load();
+            List<MovieModel> movie=repo.GetAll();
             for (int i = 0; i < movie.Count; i++)
 
             {
@@ -27,7 +27,7 @@ namespace Project_in_c_.Movies
        
         public List<String> ShowGenreList()
         {
-            List<MovieModel> movies=repo.Load();
+            List<MovieModel> movies=repo.GetAll();
             List<string> genrenames = new List<string>();
             for (int i = 0; i < movies.Count; i++) {
                 bool alreadyAdded = false;
@@ -80,24 +80,24 @@ namespace Project_in_c_.Movies
         public string AddMovie(MovieModel movie)
         {
 
-            List<MovieModel> movies = repo.Load();
+            List<MovieModel> movies = repo.GetAll();
             if (IndexOf(movies, movie.name, movie.genre) != -1)                              
                 return "This movie already exists in " + movie.genre;
 
-            movies.Add(movie);
-            repo.Save(movies);
+      
+            repo.Create(movie);
             return "";
         }
         public bool UpdateMovie(string name,string newname,int newprice,string genre)
         {
-            List<MovieModel> movies = repo.Load();
+            List<MovieModel> movies = repo.GetAll();
             
             int index=IndexOf(movies,name,genre);
             if(index != -1) {
-                movies[index].name = newname;
-                movies[index].price = newprice;
-                repo.Save(movies);
-                return true;
+                MovieModel updatedMovie = new MovieModel(newname, genre, newprice
+       );
+    
+                return repo.Update(name,genre,updatedMovie);
             }
             else
             {
@@ -105,23 +105,15 @@ namespace Project_in_c_.Movies
             }
            
         }
-        public bool DeleteMovie(string name) {
-           List<MovieModel> movies = repo.Load();
-            int index = IndexOf(movies, name);
-            if (index != -1)
-            {
-                movies.RemoveAt(index);
-                repo.Save(movies);
-                return true;
-            }
-            return false;
+        public bool DeleteMovie(string name,string genre) {
+            return repo.Delete(name,genre);
         }
         public List<MovieModel> ViewAll()
         {
-            return repo.Load();
+            return repo.GetAll();
         }
         public float FindPrice(string name, string genre) { 
-          List<MovieModel> movies= repo.Load();
+          List<MovieModel> movies= repo.GetAll();
             int index = IndexOf(movies, name,genre);
             if(index!=-1)
             return movies[index].price;
@@ -129,19 +121,25 @@ namespace Project_in_c_.Movies
         }
         public bool ApplyingDiscount(string moviename, string genre, int discount)
         {
-           List<MovieModel> movies=repo.Load();
+           List<MovieModel> movies=repo.GetAll();
             int index = IndexOf(movies, moviename);
-            movies[index].price = movies[index].price - (movies[index].price * discount / 100);
+           
             if (index != -1)
             {
-                repo.Save(movies);
-                return true;
+                float newprice = movies[index].price - (movies[index].price * discount / 100);
+                MovieModel updatedmovie=new MovieModel(movies[index].name,
+            movies[index].genre,
+            newprice
+        );
+
+                return repo.Update(moviename, genre, updatedmovie);
+         
             }
             return false;
         }
         public List<MovieModel> range(float start,float end)
         {
-            List<MovieModel> movies= repo.Load();
+            List<MovieModel> movies= repo.GetAll();
             List<MovieModel> sel=new List<MovieModel>();
             if(movies.Count==0)
                 return sel;
@@ -156,7 +154,7 @@ namespace Project_in_c_.Movies
         }
         public MovieModel ExactMatch(string word)
         {
-            List<MovieModel> movies = repo.Load();
+            List<MovieModel> movies = repo.GetAll();
             MovieModel m=new MovieModel();
             for(int i=0; i<movies.Count;i++)
             {

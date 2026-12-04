@@ -13,7 +13,7 @@ namespace Project_in_c_.Hall
         private CustomerService customerService = new CustomerService();
         public List<HallModel> GetAll()
         {
-            return repo.load();
+            return repo.GetAll();
         }
 
 
@@ -30,29 +30,30 @@ namespace Project_in_c_.Hall
             if (name == "" || name.Contains(",")) return "Invalid hall name.";
             if (capacity <= 0) return "Capacity must be more than 0.";
 
-            List<HallModel> halls = repo.load();
+            List<HallModel> halls = repo.GetAll();
             if (IndexOf(halls, name) != -1) return "This hall already exists.";
 
             HallModel h = new HallModel();
             h.name = name;
             h.capacity = capacity;
-            halls.Add(h);
-            repo.Save(halls);
+            if(repo.Create(h))
             return "";
+            return "Hall could not be added.";
         }
 
         public string DeleteHall(string name)
         {
-            List<HallModel> halls = repo.load();
+            List<HallModel> halls = repo.GetAll();
             int index = IndexOf(halls, name);
             if (index == -1) return "Hall not found.";
 
             if (customerService.BookedSeats(halls[index].name) > 0)
                 return "Cannot delete a hall that has bookings.";
 
-            halls.RemoveAt(index);
-            repo.Save(halls);
-            return "";
+            if (repo.Delete(name))
+                return "";
+
+            return "Hall could not be deleted.";
         }
     }
 }
