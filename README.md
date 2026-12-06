@@ -1,91 +1,100 @@
-# 🎬 Movie Management System
+🎬 Movie Management System
 
-## 📌 Project Overview
-The **Movie Management System** is a console-based application developed in C# using Object-Oriented Programming (OOP) concepts and layered architecture.
+📌 Project Overview
 
-The system allows administrators and management staff to manage movies, halls, and customer bookings. Customers can browse available movies and book their preferred movies.
+The Movie Management System is a C# desktop application developed using Windows Forms and SQL Server. It provides an easy-to-use graphical interface for managing movies, customer bookings, and ticket information.
 
-## 🚀 Features
+The project was initially developed as a Console Application and later converted into a Windows Forms Application to provide a more interactive and user-friendly experience.
 
-### 1. Admin Module
-- Admin login authentication.
-- Secure access to administrative functions.
-- Records admin login attempts.
+🚀 Technologies Used
 
-### 2. Management Module
-- Management login authentication.
-- Manage movie records.
-- View customer booking records.
-- Manage movie details such as name, genre, and price.
-- Records management login attempts.
+- Programming Language: C#
+- Framework: Windows Forms (.NET)
+- Database: SQL Server
+- IDE: Visual Studio
+- Version Control: Git & GitHub
 
-### 3. Customer Module
-- View available movies.
-- Select movies for booking.
-- Enter customer details.
-- Book movies in available halls.
+✨ Features
 
-### 4. Hall Management
-- Manage different movie halls.
-- Associate movies with halls.
+1. Login System
 
-## 🛠️ Technologies Used
-- **Programming Language:** C#
-- **Framework:** .NET
-- **IDE:** Visual Studio / Visual Studio Code
-- **Storage:** Text Files (.txt)
-- **Concepts:** Object-Oriented Programming (OOP)
-- **Architecture:** Layered Architecture
+- Admin Login
+- Management Login
+- Username and password verification
+- Separate dashboards for different roles
 
-## 📂 Project Structure
+2. Admin Dashboard
 
-```text
-Movie_Management_System
-│
-├── Admin
-├── Management
-├── Customer
-├── Movies
-├── Hall
-│
-├── Program.cs
-├── Movie_Management_System.csproj
-└── README.md
-```
+- Manage movies
+- Add new movies
+- View available movies
+- Update movie details
+- Delete movies
+- Organize movies by genre
 
-## 💡 OOP Concepts Implemented
-- Classes and Objects
-- Constructors
-- Encapsulation
-- Methods
-- Lists and Collections
-- Separation of Responsibilities
-- Repository, Service, and UI Layers
+3. Management Dashboard
 
-## 💾 Data Storage
-The application uses text files to store and retrieve information, including:
-- Movie records
-- Customer booking records
-- Admin login attempts
-- Management login attempts
+- View all customer bookings
+- Search bookings by customer name
+- Calculate total revenue
+- View movies within a specified price range
+- Calculate total tickets sold
+- Cancel customer bookings
+- View ticket statistics by age group
 
-## ▶️ How to Run the Project
+4. Customer Booking System
 
-1. Clone or download the repository.
-2. Open the project in Visual Studio or Visual Studio Code.
-3. Open the terminal in the project directory.
-4. Run the following command:
+- Enter customer information
+- Select gender
+- Enter customer age
+- Select a movie
+- Choose movie genre
+- Book movie tickets
 
-```bash
-dotnet run
-```
+5. Database Management
 
-## 🎯 Project Objective
-The main objective of this project is to apply C# programming and Object-Oriented Programming concepts to develop a practical management system with organized code structure, file handling, and multiple user roles.
+- SQL Server database integration
+- Store and retrieve movie information
+- Store customer booking records
+- Perform database operations using C#
 
-## 👩‍💻 Developer
-**Haniya Batool**
+6. Graphical User Interface
+
+- Windows Forms interface
+- Separate login and dashboard forms
+- Buttons, labels, textboxes, and dropdowns
+- DataGridView for displaying records
+- FlowLayoutPanel for displaying movies
+
+🏗️ Project Structure
+
+The project follows a layered architecture to separate responsibilities:
+
+- Models: Store movie and customer data.
+- Repositories: Handle database operations.
+- Services: Contain business logic.
+- UI: Handle user interaction through Windows Forms.
+
+🎯 Project Objectives
+
+- Understand Object-Oriented Programming concepts.
+- Implement layered architecture in C#.
+- Connect a Windows Forms application with SQL Server.
+- Perform CRUD operations.
+- Develop a graphical desktop application.
+- Practice database management and software development.
+
+👩‍💻 Developed By
+
+Haniya Batool
+
+📌 Future Improvements
+
+- Improve dashboard design.
+- Add more reporting features.
+- Enhance booking management.
+- Improve validation and error handling.
 
 ---
 
-*Developed as an Object-Oriented Programming project using C#.*
+Movie Management System | C# Windows Forms | SQL Server
