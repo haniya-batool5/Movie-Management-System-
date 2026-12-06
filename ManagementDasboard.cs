@@ -79,7 +79,6 @@ namespace Project_in_c_
             else if(btnSearch.Text == "CANCEL")
             {
                 string name = txtSearchCustomer.Text;
-                MessageBox.Show("Searching for: " + name);
                 if (service.CancelBooking(name))
                 {
                     MessageBox.Show("BOOKING Cancel");

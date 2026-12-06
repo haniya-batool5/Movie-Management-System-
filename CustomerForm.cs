@@ -253,7 +253,7 @@ namespace Project_in_c_
         private void btnnone_Click(object sender, EventArgs e)
         {
             flpMovies.Controls.Clear();
-            flpMovies.Visible = false;
+            flpMovies.Visible = true;
         }
 
         private void btnAll_Click(object sender, EventArgs e)
