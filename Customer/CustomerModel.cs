@@ -8,12 +8,12 @@ namespace Project_in_c_.Customer
 {
     internal class CustomerModel
     {
-        public string name;
-        public int age;
-        public string moviename;
-        public string genre;
-        public float price;
-        public string hall;
+        public string name {  get; set; }
+        public int age {  get; set; }
+        public string moviename {  get; set; }
+        public string genre {  get; set; }
+        public float price {  get; set; }
+        public string hall { get; set; }
         public CustomerModel() { }
         public CustomerModel(string name, int age,string moviname,float price,string hall,string genre)
         {

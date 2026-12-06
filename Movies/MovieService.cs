@@ -14,6 +14,7 @@ namespace Project_in_c_.Movies
        
         public List<MovieModel> ShowMoviesByGenre(string genre) {
             List<MovieModel> movie=repo.GetAll();
+            List<MovieModel> result=new List<MovieModel>();
             for (int i = 0; i < movie.Count; i++)
 
             {
@@ -86,6 +87,20 @@ namespace Project_in_c_.Movies
 
       
             repo.Create(movie);
+            return "";
+        }
+        public string FindGenre(string name)
+        {
+            List<MovieModel> movies = repo.GetAll();
+
+            foreach (var movie in movies)
+            {
+                if (movie.name == name)
+                {
+                    return movie.genre;
+                }
+            }
+
             return "";
         }
         public bool UpdateMovie(string name,string newname,int newprice,string genre)
@@ -165,5 +180,10 @@ namespace Project_in_c_.Movies
             }
             return m;
         }
+        public List<MovieModel> ShowAllMovies()
+        {
+            return repo.GetAll();
+        }
     }
+
 }

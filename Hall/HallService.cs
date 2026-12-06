@@ -55,6 +55,19 @@ namespace Project_in_c_.Hall
 
             return "Hall could not be deleted.";
         }
+        public int GetSeatsLeft(string name)
+        {
+            List<HallModel> halls = repo.GetAll();
+
+            int index = IndexOf(halls, name);
+
+            if (index == -1)
+                return 0;
+
+            int booked = customerService.BookedSeats(name);
+
+            return halls[index].capacity - booked;
+        }
     }
 }
 
