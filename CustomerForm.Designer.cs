@@ -47,6 +47,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Stencil", 22.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Purple;
             this.label1.Location = new System.Drawing.Point(247, 35);
@@ -179,7 +180,7 @@
             // flpMovies
             // 
             this.flpMovies.AutoScroll = true;
-            this.flpMovies.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(196)))), ((int)(((byte)(234)))));
+            this.flpMovies.BackColor = System.Drawing.Color.Transparent;
             this.flpMovies.Location = new System.Drawing.Point(43, 288);
             this.flpMovies.Name = "flpMovies";
             this.flpMovies.Size = new System.Drawing.Size(870, 315);
@@ -199,6 +200,7 @@
             // 
             // btnbooking
             // 
+            this.btnbooking.BackColor = System.Drawing.Color.Transparent;
             this.btnbooking.Font = new System.Drawing.Font("Stencil", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnbooking.ForeColor = System.Drawing.Color.Purple;
             this.btnbooking.Location = new System.Drawing.Point(208, 629);
@@ -206,7 +208,7 @@
             this.btnbooking.Size = new System.Drawing.Size(547, 55);
             this.btnbooking.TabIndex = 13;
             this.btnbooking.Text = "BOOK YOUR TICKET";
-            this.btnbooking.UseVisualStyleBackColor = true;
+            this.btnbooking.UseVisualStyleBackColor = false;
             this.btnbooking.Click += new System.EventHandler(this.btnbooking_Click);
             // 
             // CustomerForm
@@ -229,6 +231,7 @@
             this.Controls.Add(this.btnAnimation);
             this.Controls.Add(this.btnAll);
             this.Controls.Add(this.label1);
+            this.MaximizeBox = false;
             this.Name = "CustomerForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CustomerForm";

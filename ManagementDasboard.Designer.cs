@@ -56,7 +56,7 @@
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(32, 32);
             this.menuStrip1.Location = new System.Drawing.Point(0, 34);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1474, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1296, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -74,7 +74,7 @@
             this.logoutToolStripMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(1474, 34);
+            this.menuStrip2.Size = new System.Drawing.Size(1296, 34);
             this.menuStrip2.TabIndex = 1;
             this.menuStrip2.Text = "menuStrip2";
             // 
@@ -83,7 +83,7 @@
             this.viewAllBookingToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.viewAllBookingToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.viewAllBookingToolStripMenuItem.Name = "viewAllBookingToolStripMenuItem";
-            this.viewAllBookingToolStripMenuItem.Size = new System.Drawing.Size(217, 44);
+            this.viewAllBookingToolStripMenuItem.Size = new System.Drawing.Size(217, 30);
             this.viewAllBookingToolStripMenuItem.Text = "View All Booking";
             this.viewAllBookingToolStripMenuItem.Click += new System.EventHandler(this.viewAllBookingToolStripMenuItem_Click);
             // 
@@ -92,7 +92,7 @@
             this.searchCustomerToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.searchCustomerToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.searchCustomerToolStripMenuItem.Name = "searchCustomerToolStripMenuItem";
-            this.searchCustomerToolStripMenuItem.Size = new System.Drawing.Size(223, 44);
+            this.searchCustomerToolStripMenuItem.Size = new System.Drawing.Size(223, 30);
             this.searchCustomerToolStripMenuItem.Text = "Search Customer";
             this.searchCustomerToolStripMenuItem.Click += new System.EventHandler(this.searchCustomerToolStripMenuItem_Click);
             // 
@@ -101,7 +101,7 @@
             this.totalRevenueToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.totalRevenueToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.totalRevenueToolStripMenuItem.Name = "totalRevenueToolStripMenuItem";
-            this.totalRevenueToolStripMenuItem.Size = new System.Drawing.Size(190, 44);
+            this.totalRevenueToolStripMenuItem.Size = new System.Drawing.Size(190, 30);
             this.totalRevenueToolStripMenuItem.Text = "Total Revenue";
             this.totalRevenueToolStripMenuItem.Click += new System.EventHandler(this.totalRevenueToolStripMenuItem_Click);
             // 
@@ -110,7 +110,7 @@
             this.totalTicketSoldToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.totalTicketSoldToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.totalTicketSoldToolStripMenuItem.Name = "totalTicketSoldToolStripMenuItem";
-            this.totalTicketSoldToolStripMenuItem.Size = new System.Drawing.Size(224, 38);
+            this.totalTicketSoldToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
             this.totalTicketSoldToolStripMenuItem.Text = "Total Ticket Sold";
             this.totalTicketSoldToolStripMenuItem.Click += new System.EventHandler(this.totalTicketSoldToolStripMenuItem_Click);
             // 
@@ -119,7 +119,7 @@
             this.cancelBookingToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cancelBookingToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.cancelBookingToolStripMenuItem.Name = "cancelBookingToolStripMenuItem";
-            this.cancelBookingToolStripMenuItem.Size = new System.Drawing.Size(201, 44);
+            this.cancelBookingToolStripMenuItem.Size = new System.Drawing.Size(201, 30);
             this.cancelBookingToolStripMenuItem.Text = "Cancel Booking";
             this.cancelBookingToolStripMenuItem.Click += new System.EventHandler(this.cancelBookingToolStripMenuItem_Click);
             // 
@@ -128,7 +128,7 @@
             this.applyDiscountToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.applyDiscountToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.applyDiscountToolStripMenuItem.Name = "applyDiscountToolStripMenuItem";
-            this.applyDiscountToolStripMenuItem.Size = new System.Drawing.Size(199, 44);
+            this.applyDiscountToolStripMenuItem.Size = new System.Drawing.Size(199, 30);
             this.applyDiscountToolStripMenuItem.Text = "Apply Discount";
             this.applyDiscountToolStripMenuItem.Click += new System.EventHandler(this.applyDiscountToolStripMenuItem_Click);
             // 
@@ -137,7 +137,7 @@
             this.logoutToolStripMenuItem.Font = new System.Drawing.Font("Stencil", 8F);
             this.logoutToolStripMenuItem.ForeColor = System.Drawing.Color.Purple;
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(114, 38);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(114, 30);
             this.logoutToolStripMenuItem.Text = "Logout";
             this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
@@ -229,7 +229,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(198)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1474, 597);
+            this.ClientSize = new System.Drawing.Size(1296, 597);
             this.Controls.Add(this.lblHeading);
             this.Controls.Add(this.txtDiscount);
             this.Controls.Add(this.totalRevenue);

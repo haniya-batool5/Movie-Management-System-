@@ -1,4 +1,5 @@
-﻿using Project_in_c_.Customer;
+﻿
+using Project_in_c_.Customer;
 using Project_in_c_.Movies;
 using System;
 using System.Collections.Generic;
@@ -22,8 +23,8 @@ namespace Project_in_c_
         {
             InitializeComponent();
             Loadpage();
-
         }
+
         private void Loadpage()
         {
             lblName.Visible = false;
@@ -37,7 +38,6 @@ namespace Project_in_c_
 
             txtSearchCustomer.Clear();
             txtDiscount.Clear();
-
         }
 
         private void viewAllBookingToolStripMenuItem_Click(object sender, EventArgs e)
@@ -45,7 +45,6 @@ namespace Project_in_c_
             List<CustomerModel> bookings = repo.GetAll();
             dgvBookings.AutoGenerateColumns = true;
             dgvBookings.DataSource = null;
-
             dgvBookings.DataSource = bookings;
         }
 
@@ -53,7 +52,7 @@ namespace Project_in_c_
         {
             Loadpage();
             lblHeading.Visible = true;
-            lblHeading.Text = "Search CUstomer";
+            lblHeading.Text = "Search Customer";
             lblName.Visible = true;
             txtSearchCustomer.Visible = true;
             btnSearch.Visible = true;
@@ -70,19 +69,18 @@ namespace Project_in_c_
                 dgvBookings.DataSource = null;
                 dgvBookings.DataSource = new List<CustomerModel> { customers };
 
-
                 if (customers == null)
                 {
                     MessageBox.Show("Customer not found!");
                 }
             }
-            else if(btnSearch.Text == "CANCEL")
+            else if (btnSearch.Text == "CANCEL")
             {
                 string name = txtSearchCustomer.Text;
+
                 if (service.CancelBooking(name))
                 {
                     MessageBox.Show("BOOKING Cancel");
-
                 }
                 else
                 {
@@ -98,7 +96,9 @@ namespace Project_in_c_
                     MessageBox.Show("Enter a valid discount!");
                     return;
                 }
-               string genre=movieService.FindGenre(name);
+
+                string genre = movieService.FindGenre(name);
+
                 if (movieService.ApplyingDiscount(name, genre, discount))
                 {
                     MessageBox.Show("Discount applied to movie " + name);
@@ -107,14 +107,12 @@ namespace Project_in_c_
                 {
                     MessageBox.Show("Movie Not Found");
                 }
-
             }
-
         }
 
         private void totalRevenue_Click(object sender, EventArgs e)
-        { 
-            totalRevenue.Visible=true;
+        {
+            totalRevenue.Visible = true;
             float revenue = service.TotalRevenue();
 
             lblRevenue.Text = "Total Revenue: " + revenue.ToString("N2");
@@ -123,15 +121,14 @@ namespace Project_in_c_
         private void totalRevenueToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Loadpage();
-            lblHeading.Visible=true;
+            lblHeading.Visible = true;
             lblHeading.Text = "Total Revenue";
             lblName.Visible = false;
             txtSearchCustomer.Visible = false;
             btnSearch.Visible = false;
 
-
             lblRevenue.Visible = true;
-            lblTotalRevenue.Visible= true;
+            lblTotalRevenue.Visible = true;
             totalRevenue.Visible = true;
         }
 
@@ -144,8 +141,6 @@ namespace Project_in_c_
             txtSearchCustomer.Visible = true;
             btnSearch.Visible = true;
             btnSearch.Text = "CANCEL";
-
-
         }
 
         private void applyDiscountToolStripMenuItem_Click(object sender, EventArgs e)
@@ -158,34 +153,27 @@ namespace Project_in_c_
             txtSearchCustomer.Visible = true;
             btnSearch.Visible = true;
 
-            lblRevenue.Text = "Enter Discount ";
+            lblRevenue.Text = "Enter Discount";
             txtDiscount.Visible = true;
             lblRevenue.Visible = true;
             lblTotalRevenue.Visible = true;
             totalRevenue.Visible = false;
             btnSearch.Text = "CALCULATE";
-
-
-
         }
 
         private void lblName_Click(object sender, EventArgs e)
         {
-
         }
 
         private void txtSearchCustomer_TextChanged(object sender, EventArgs e)
         {
-
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
 
-       
-            private void totalTicketSoldToolStripMenuItem_Click(object sender, EventArgs e)
+        private void totalTicketSoldToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Loadpage();
 
@@ -213,7 +201,4 @@ namespace Project_in_c_
             this.Size = new Size(800, 400);
         }
     }
-
 }
-
-

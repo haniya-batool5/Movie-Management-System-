@@ -84,11 +84,11 @@
     <Compile Include="LandingPage.Designer.cs">
       <DependentUpon>LandingPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="ManagementDasboard.cs">
+    <Compile Include="ManagementDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ManagementDasboard.Designer.cs">
-      <DependentUpon>ManagementDasboard.cs</DependentUpon>
+    <Compile Include="ManagementDashboard.Designer.cs">
+      <DependentUpon>ManagementDashboard.cs</DependentUpon>
     </Compile>
     <Compile Include="ManagementLogin.cs">
       <SubType>Form</SubType>
@@ -130,8 +130,8 @@
     <EmbeddedResource Include="LandingPage.resx">
       <DependentUpon>LandingPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ManagementDasboard.resx">
-      <DependentUpon>ManagementDasboard.cs</DependentUpon>
+    <EmbeddedResource Include="ManagementDashboard.resx">
+      <DependentUpon>ManagementDashboard.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ManagementLogin.resx">
       <DependentUpon>ManagementLogin.cs</DependentUpon>

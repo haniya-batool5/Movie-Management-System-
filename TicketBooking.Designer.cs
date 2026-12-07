@@ -43,6 +43,7 @@
             this.txtPrice = new System.Windows.Forms.TextBox();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnMainMenu = new System.Windows.Forms.Button();
+            this.bookingHeading = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -201,6 +202,18 @@
             this.btnMainMenu.UseVisualStyleBackColor = true;
             this.btnMainMenu.Click += new System.EventHandler(this.btnMainMenu_Click);
             // 
+            // bookingHeading
+            // 
+            this.bookingHeading.AutoSize = true;
+            this.bookingHeading.BackColor = System.Drawing.Color.Transparent;
+            this.bookingHeading.Font = new System.Drawing.Font("Stencil", 16.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.bookingHeading.ForeColor = System.Drawing.Color.Purple;
+            this.bookingHeading.Location = new System.Drawing.Point(233, 28);
+            this.bookingHeading.Name = "bookingHeading";
+            this.bookingHeading.Size = new System.Drawing.Size(438, 51);
+            this.bookingHeading.TabIndex = 16;
+            this.bookingHeading.Text = "BOOK YOUR TICKET";
+            // 
             // TicketBooking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -208,6 +221,7 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(196)))), ((int)(((byte)(234)))));
             this.ClientSize = new System.Drawing.Size(906, 607);
             this.ControlBox = false;
+            this.Controls.Add(this.bookingHeading);
             this.Controls.Add(this.btnMainMenu);
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.txtPrice);
@@ -223,6 +237,7 @@
             this.Controls.Add(this.txtName);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.MinimizeBox = false;
             this.Name = "TicketBooking";
             this.Text = "TicketBooking";
             this.Load += new System.EventHandler(this.TicketBooking_Load);
@@ -248,5 +263,6 @@
         private System.Windows.Forms.TextBox txtPrice;
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnMainMenu;
+        private System.Windows.Forms.Label bookingHeading;
     }
 }

@@ -354,6 +354,7 @@
             this.Font = new System.Drawing.Font("Stencil", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MainMenuStrip = this.menuStrip1;
             this.Margin = new System.Windows.Forms.Padding(4);
+            this.MaximizeBox = false;
             this.Name = "AdminDashboard";
             this.Text = "AdminDashboard";
             this.menuStrip1.ResumeLayout(false);

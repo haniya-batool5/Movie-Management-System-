@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
@@ -31,6 +32,8 @@ namespace Project_in_c_.Management
                 con.Open();
                 cmd.ExecuteNonQuery();
             }
+
         }
+       
     }
 }

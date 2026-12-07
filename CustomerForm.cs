@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +17,20 @@ namespace Project_in_c_
         public CustomerForm()
         {
             InitializeComponent();
+            this.ActiveControl = null;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
+        }
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            using (var brush = new LinearGradientBrush(
+                this.ClientRectangle,
+                Color.FromArgb(200, 170, 235),
+                Color.FromArgb(140, 100, 200),
+                90f))
+            {
+                e.Graphics.FillRectangle(brush, this.ClientRectangle);
+            }
         }
 
         private void btnAction_Click(object sender, EventArgs e)
